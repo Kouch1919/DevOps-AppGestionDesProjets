@@ -1,0 +1,10 @@
+groups:
+  - name: demo
+    rules:
+      - alert: InstanceDown
+        expr: up == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Cible {{ $labels.job }} indisponible"
